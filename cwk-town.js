@@ -7,7 +7,7 @@ const K='cwk-town-v1', SOUND='cwk-sound-v1', defs=[
  ['tiny-home-tycoon','Neighborhood','🏡','Tiny Home Tycoon','Tiny home community'],
  ['drone-rescue-academy','Rescue Station','🚁','Drone Rescue Academy','Air rescue station'],
  ['hoodie-hustle','Design Studio','👕','Hoodie Hustle','Fashion workshop'],
- ['math-cafe','Town Café','☕','Math Café','Community café'],
+ ['math-cafe','Town Café','☕','The Sweet Spot Café','Community café'],
  ['bridge-builders','River Bridge','🌉','Bridge Builders','Town crossing']
 ];
 function read(k,def){try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}}
