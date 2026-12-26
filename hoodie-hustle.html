@@ -16,7 +16,130 @@
 .ceo-formulas li span{display:block;font-size:.94rem;color:#fff;font-weight:700;overflow-wrap:anywhere}
 .ceo-formulas li small{display:block;margin-top:4px;font-size:.79rem;color:#c8c1df}
 @media(max-width:620px){.ceo-formulas{padding:12px}.ceo-formulas li span{font-size:.88rem}}
-</style><style>.cwk-back{display:block;position:relative;z-index:4;padding:10px 20px;color:#fff;background:#112b4e;text-decoration:none;font:700 14px/1.5 system-ui,sans-serif;text-align:left}.cwk-back:hover{text-decoration:underline}.cwk-back:focus-visible{outline:3px solid #f5c547;outline-offset:-3px}</style><link rel="stylesheet" href="cwk-town.css"><script src="cwk-town.js"></script></head>
+</style><style>.cwk-back{display:block;position:relative;z-index:4;padding:10px 20px;color:#fff;background:#112b4e;text-decoration:none;font:700 14px/1.5 system-ui,sans-serif;text-align:left}.cwk-back:hover{text-decoration:underline}.cwk-back:focus-visible{outline:3px solid #f5c547;outline-offset:-3px}</style><link rel="stylesheet" href="cwk-town.css"><script src="cwk-town.js"></script><script>
+/* Hoodie Hustle: print-ready, local-only business report generator.
+   All data and artwork stay on the student's device. */
+(function (root) {
+  'use strict';
+  const W=612,H=792,S=3;
+  const C={navy:'#142e50',navy2:'#274462',gold:'#dfad32',goldLight:'#fff5d8',ink:'#142e50',muted:'#536579',line:'#dbe3ea',paper:'#ffffff',pale:'#f3f6f9',green:'#12684d',red:'#a13d3d'};
+  const cash=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+  const number=n=>new Intl.NumberFormat('en-US').format(n);
+  function render(canvas,d,images) {
+    canvas.width=W*S;canvas.height=H*S;
+    const g=canvas.getContext('2d');g.scale(S,S);
+    const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+    const rule=(x,y,w,c=C.line)=>box(x,y,w,.65,c);
+    const font=(size,bold)=>{g.font=(bold?'700 ':'400 ')+size+'px Arial, Helvetica, sans-serif'};
+    function label(str,x,y,size=11,bold=false,color=C.ink,align='left',max=Infinity,min=8){
+      str=String(str??'');font(size,bold);
+      while(g.measureText(str).width>max&&size>min){font(--size,bold)}
+      if(g.measureText(str).width>max){let chars=Array.from(str);while(chars.length&&g.measureText(chars.join('')+'…').width>max)chars.pop();str=chars.join('')+'…'}
+      g.fillStyle=color;g.textAlign=align;g.textBaseline='alphabetic';g.fillText(str,x,y);
+    }
+    function wrap(str,x,y,max,size=10.5,color=C.ink,lines=2){
+      font(size,false);const words=String(str??'').split(/\s+/).filter(Boolean),out=[];let row='';
+      for(const word of words){const candidate=row?row+' '+word:word;if(row&&g.measureText(candidate).width>max){out.push(row);row=word}else row=candidate}
+      if(row)out.push(row);
+      for(let i=0;i<Math.min(out.length,lines);i++)label(i===lines-1&&out.length>lines?out[i]+'…':out[i],x,y+i*(size+3),size,false,color,'left',max,size);
+    }
+    function star(cx,cy,r,on){
+      g.beginPath();
+      for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,rr=j%2?r*.45:r;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;j?g.lineTo(x,y):g.moveTo(x,y)}
+      g.closePath();g.fillStyle=on?C.gold:'#fff';g.fill();g.strokeStyle=on?C.gold:'#b0bdca';g.lineWidth=.8;g.stroke();
+    }
+    const heading=(str,x,y)=>label(str,x,y,15,true,C.navy);
+    const moneyRow=(name,value,x,y,w,bold=false,color=C.ink)=>{
+      label(name,x,y,10.5,bold,C.ink,'left',w-91);
+      label(cash(value),x+w,y,10.5,bold,color,'right',83);rule(x,y+6,w);
+    };
+    box(0,0,W,H,C.paper);box(0,0,W,6,C.navy);box(0,6,W,3,C.gold);
+    label('HOODIE HUSTLE  /  STEM HEROES',36,36,10,true,C.navy);
+    label('BUSINESS REPORT',36,53,10,true,C.muted);
+    label(d.brand||'Your hoodie business',36,87,31,true,C.navy,'left',390,14);
+    label(d.tagline||'Student business simulation',36,106,11,false,C.muted,'left',390,7);
+    box(447,30,129,82,C.pale);box(447,30,3,82,C.gold);
+    label('CEO ACHIEVEMENT',511.5,46,8.5,true,C.navy,'center');
+    for(let i=0;i<3;i++)star(492+i*19.5,63,7.3,i<d.stars);
+    label('8 of 8 missions complete',511.5,82,9,true,C.navy,'center',118);
+    label(d.stars+' / 3 stars earned',511.5,97,8.5,false,C.muted,'center');
+    // The three headline metrics repeat the most important results from the ledger.
+    const cards=[['SALES REVENUE',cash(d.revenue),C.navy,'Total customer sales'],
+      [d.profit<0?'NET LOSS':'NET PROFIT',cash(d.profit),d.profit<0?C.red:C.green,'After all expenses'],
+      ['FINAL CASH',cash(d.cash),C.navy,'Starting cash + profit/loss']];
+    cards.forEach((c,i)=>{const x=36+183*i;box(x,126,174,65,C.pale);box(x,126,174,3,i===1?C.gold:C.navy);
+      label(c[0],x+12,145,9,true,C.muted);label(c[1],x+12,169,23,true,c[2],'left',150,15);label(c[3],x+12,182,8.5,false,C.muted,'left',150)});
+    // Financial statement and operating results.
+    heading('Financial statement',36,217);heading('Business activity',383,217);
+    const rows=[['Starting cash',500],['Total sales revenue',d.revenue],['Production costs',d.production],
+      ['Marketing costs',d.marketing],['Total expenses',d.expenses,true],['Net profit / loss',d.profit,true,d.profit<0?C.red:C.green],
+      ['Final cash balance',d.cash,true]];
+    rows.forEach((r,i)=>{const yy=237+i*20;if(i===4||i===6)box(36,yy-13,326,19,i===6?C.goldLight:C.pale);moneyRow(r[0],r[1],44,yy,310,r[2],r[3])});
+    const facts=[['Hoodies sold',number(d.sold)],['Hoodies remaining',number(d.remaining)],['Customer groups served',d.served+' / '+d.orders],['Missions completed','8 / 8']];
+    facts.forEach((f,i)=>{const yy=239+i*31;label(f[0],383,yy,10,false,C.muted,'left',193);
+      label(f[1],576,yy+14,15,true,C.navy,'right',193);rule(383,yy+20,193)});
+    // Actual finalist design thumbnails plus inventory and pricing details.
+    rule(36,378,540);heading('Winning collection',36,398);
+    label('Three designs selected by the school community',576,398,9,false,C.muted,'right',295);
+    d.collection.slice(0,3).forEach((p,i)=>{
+      const x=36+183*i,y=409;box(x,y,174,163,C.pale);
+      box(x,y,174,92,'#fff');const im=images[i];
+      if(im&&im.width&&im.height){const k=Math.min(150/im.width,89/im.height);g.drawImage(im,x+87-im.width*k/2,y+45-im.height*k/2,im.width*k,im.height*k)}
+      else {box(x+65,y+24,44,52,p.color||C.navy);label('Design '+(i+1),x+87,y+88,8,false,C.muted,'center')}
+      const name=p.name||'Design '+(i+1);font(11,true);
+      if(g.measureText(name).width<=154){label(name,x+10,y+112,11,true,C.navy)}
+      else {let chars=Array.from(name),cut=chars.length;while(cut>1&&g.measureText(chars.slice(0,cut).join('')).width>154)cut--;
+        const space=chars.slice(0,cut).join('').lastIndexOf(' ');if(space>cut*.5)cut=space;
+        label(chars.slice(0,cut).join('').trim(),x+10,y+105,11,true,C.navy,'left',154,9);
+        label(chars.slice(cut).join('').trim(),x+10,y+117,11,true,C.navy,'left',154,8)}
+      label('Price  '+cash(p.price),x+10,y+133,10,true,C.navy);
+      label('Produced '+number(p.qty)+'  ·  Sold '+number(p.qty-p.stock),x+10,y+147,9,false,C.muted,'left',154);
+      label('Remaining '+number(p.stock),x+10,y+158,9,false,C.muted);
+    });
+    // Student reflection and award list.
+    heading('Next business strategy',36,596);box(36,605,540,42,C.goldLight);box(36,605,3,42,C.gold);
+    wrap(d.reflection||'Review your business results.',46,620,520,11,C.navy,2);
+    heading('Achievement badges',36,671);
+    d.badges.slice(0,8).forEach((b,i)=>{
+      const x=36+(i%4)*137,y=681+Math.floor(i/4)*23;
+      box(x+1,y+1,12,12,C.gold);
+      g.beginPath();g.moveTo(x+4,y+7);g.lineTo(x+6,y+9);g.lineTo(x+10,y+5);g.strokeStyle=C.navy;g.lineWidth=1.3;g.stroke();
+      label(b,x+17,y+10,9.2,true,C.navy,'left',114,8);
+    });
+    rule(36,744,540);
+    label('CREATE WITH KEISHA  •  ENGINEERING & CODING',36,759,8.5,true,C.navy);
+    label('Classroom simulation · Virtual dollars',36,772,8.5,false,C.muted);
+    label('1 / 1',576,759,9,false,C.muted,'right');
+    return canvas;
+  }
+  // Single image PDF, high-resolution (216 dpi at US Letter size).
+  // No external services, print dialogs or dependencies are needed.
+  function jpegPDF(jpeg,width,height){
+    const e=new TextEncoder(),parts=[],offsets=[0];let pos=0;
+    function add(x){const b=typeof x==='string'?e.encode(x):x;parts.push(b);pos+=b.length}
+    function start(i){offsets[i]=pos;add(i+' 0 obj\n')}
+    function end(){add('\nendobj\n')}
+    add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+    start(1);add('<< /Type /Catalog /Pages 2 0 R >>');end();
+    start(2);add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');end();
+    start(3);add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');end();
+    start(4);add('<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');add(jpeg);add('\nendstream');end();
+    const content='q\n612 0 0 792 0 0 cm\n/Im0 Do\nQ\n';start(5);add('<< /Length '+e.encode(content).length+' >>\nstream\n'+content+'endstream');end();
+    const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+    add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+    const out=new Uint8Array(pos);let at=0;for(const b of parts){out.set(b,at);at+=b.length}return out;
+  }
+  function create(canvas,data,images=[]){
+    render(canvas,data,images);
+    const url=canvas.toDataURL('image/jpeg',.96);
+    if(!url.startsWith('data:image/jpeg;base64,'))throw new Error('PDF image could not be created.');
+    const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
+    return jpegPDF(bytes,canvas.width,canvas.height);
+  }
+  const api={create,render};
+  if(typeof module==='object'&&module.exports)module.exports=api;else root.HoodieReport=api;
+})(typeof globalThis==='object'?globalThis:this);
+</script></head>
 <body><a href="./" aria-label="Back to Create with Keisha game library" class="cwk-back">← All games</a><a class="skip" href="#main">Skip to game</a><header class="top"><div class="brandmark"><span class="logo">HH<span>.</span></span><div><strong>HOODIE HUSTLE</strong><small>STEM HEROES · E.C.</small></div></div><div class="top-actions"><button id="how" class="quiet" type="button">How to play</button><button id="free" class="outline" type="button">Free design studio</button><button id="reset" class="quiet reset" type="button">New game</button></div></header><div class="shell"><aside class="sidebar"><div class="side-top"><span class="eyebrow">YOUR BUSINESS</span><h2 id="businessName">New brand</h2><div class="progress"><div id="progressFill"></div></div><p id="progressText"></p></div><nav id="missions" aria-label="Game missions"></nav><div class="side-note"><span class="tiny-icon">✦</span><div><strong>Think like a CEO.</strong><p>Every decision matters. Make a plan, test it, and try again.</p></div></div></aside><main id="main" tabindex="-1"><div id="stats" class="stats"></div><section id="stage" aria-live="off"></section><footer>STEM Heroes • Engineering &amp; Coding Lab &nbsp;·&nbsp; Virtual money only • Progress saved on this device</footer></main></div><dialog id="modal"><div id="modalContent"></div></dialog><div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
 'use strict';
@@ -156,14 +279,22 @@ function renderCEO(){
 }
 function finishCEO(){if(number('expenseCheck')!==E.expense(s))return fail('Add production and marketing expenses.');if(number('profitFinal')!==E.profit(s))return fail('Subtract total expenses from sales revenue. Use a minus sign if you lost money.');if(number('cashCheck')!==s.cash)return fail('Add your net profit (or subtract the loss) from your original $500.');if(!$('reflection').value)return fail('Choose a strategy you would try in your next business.');s.reflection=$('reflection').selectedOptions[0].textContent;advance()}
 function renderEnd(){
- const p=E.profit(s);stage.innerHTML='<div class="end-banner"><div class="medal">♛</div><span class="eyebrow">ALL 8 MISSIONS COMPLETE</span><h1>Hoodie Hustle CEO!</h1><div style="font-size:1.6rem;color:#e7bb55">'+ '★'.repeat(p>=150&&s.served>=Math.ceil(s.orders.length*.75)?3:p>=0?2:1)+'☆'.repeat(p>=150&&s.served>=Math.ceil(s.orders.length*.75)?0:p>=0?1:2)+'</div><p>1 star: complete your business · 2: break even or profit · 3: $150 profit and serve 75% of customer groups.</p><p>'+esc(s.brand)+' completed a full business launch. '+(p>=0?'Your business earned '+money(p)+' in net profit!':'Your business had a '+money(-p)+' loss. Great CEOs learn from the numbers and try a new strategy.')+'</p></div><div class="panel"><h2>Final business report</h2><div class="grid3">'+stat('Net '+(p>=0?'profit':'loss'),money(p))+stat('Total revenue',money(s.revenue))+stat('Hoodies sold',s.sold)+'</div><div class="metric-line"><span>Final cash</span><strong>'+money(s.cash)+'</strong></div><div class="metric-line"><span>Inventory remaining</span><strong>'+E.sum(s.stock)+'</strong></div><div class="metric-line"><span>Customer groups served</span><strong>'+s.served+'/'+s.orders.length+'</strong></div><div class="tip"><strong>Next business strategy:</strong> '+esc(s.reflection||'Review your business results.')+'</div>'+actions(button('Download business report','report','outline')+button('Start a new business','reset'))+'</div><div class="panel"><h2>Achievement badges</h2><div class="badge-grid">'+E.BADGES.map(b=>'<div class="badge-item"><span class="badge-icon">'+esc(b[1])+'</span><strong>'+esc(b[0])+'</strong></div>').join('')+'</div></div><div class="panel"><h2>Your winning collection</h2><div class="grid3">'+E.winners(s).map((x,i)=>product(x,i,'<div class="metric-line"><span>Sale price</span><strong>'+money(s.prices[i])+'</strong></div>')).join('')+'</div></div>';drawProducts()}
+ const p=E.profit(s);stage.innerHTML='<div class="end-banner"><div class="medal">♛</div><span class="eyebrow">ALL 8 MISSIONS COMPLETE</span><h1>Hoodie Hustle CEO!</h1><div style="font-size:1.6rem;color:#e7bb55">'+ '★'.repeat(p>=150&&s.served>=Math.ceil(s.orders.length*.75)?3:p>=0?2:1)+'☆'.repeat(p>=150&&s.served>=Math.ceil(s.orders.length*.75)?0:p>=0?1:2)+'</div><p>1 star: complete your business · 2: break even or profit · 3: $150 profit and serve 75% of customer groups.</p><p>'+esc(s.brand)+' completed a full business launch. '+(p>=0?'Your business earned '+money(p)+' in net profit!':'Your business had a '+money(-p)+' loss. Great CEOs learn from the numbers and try a new strategy.')+'</p></div><div class="panel"><h2>Final business report</h2><div class="grid3">'+stat('Net '+(p>=0?'profit':'loss'),money(p))+stat('Total revenue',money(s.revenue))+stat('Hoodies sold',s.sold)+'</div><div class="metric-line"><span>Final cash</span><strong>'+money(s.cash)+'</strong></div><div class="metric-line"><span>Inventory remaining</span><strong>'+E.sum(s.stock)+'</strong></div><div class="metric-line"><span>Customer groups served</span><strong>'+s.served+'/'+s.orders.length+'</strong></div><div class="tip"><strong>Next business strategy:</strong> '+esc(s.reflection||'Review your business results.')+'</div>'+actions(button('Download business report (PDF)','report','outline',true)+button('Start a new business','reset'))+'</div><div class="panel"><h2>Achievement badges</h2><div class="badge-grid">'+E.BADGES.map(b=>'<div class="badge-item"><span class="badge-icon">'+esc(b[1])+'</span><strong>'+esc(b[0])+'</strong></div>').join('')+'</div></div><div class="panel"><h2>Your winning collection</h2><div class="grid3">'+E.winners(s).map((x,i)=>product(x,i,'<div class="metric-line"><span>Sale price</span><strong>'+money(s.prices[i])+'</strong></div>')).join('')+'</div></div>';const reportButton=stage.querySelector('[data-act="report"]');Promise.all(E.winners(s).map((x,i)=>draw($('prod'+i),x))).finally(()=>{if(reportButton&&reportButton.isConnected)reportButton.disabled=false})}
 function modal(content){$('modalContent').innerHTML='<div class="dialog-body"><button type="button" class="quiet modal-close" data-act="close-modal" aria-label="Close dialog">✕</button>'+content+'</div>';$('modal').showModal()}
 function reset(){modal('<h2>Start a new business?</h2><p>This clears the current business and its saved game progress from this device. Download your report or designs first if you want to keep them.</p>'+actions(button('Keep playing','close-modal','outline')+button('Start over','confirm-reset','primary')))}
 function downloadCanvas(canvas,filename){if(!canvas)return;canvas.toBlob(blob=>{if(!blob)return;downloadBlob(blob,filename)},'image/png')}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function filename(x){return String(x||'hoodie-design').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,60)||'hoodie-design'}
 async function posterDownload(){const c=document.createElement('canvas');c.width=900;c.height=1100;const cx=c.getContext('2d'),g=cx.createLinearGradient(0,0,900,1100);g.addColorStop(0,'#7650d1');g.addColorStop(1,'#191727');cx.fillStyle=g;cx.fillRect(0,0,900,1100);cx.fillStyle='#cfff53';cx.textAlign='center';cx.textBaseline='middle';cx.font='bold 36px Arial';cx.fillText('SCHOOL HOODIE DROP',450,105);cx.fillStyle='#fff';fitText(cx,s.brand.toUpperCase(),810,90,'Arial');cx.fillText(s.brand.toUpperCase(),450,200);const im=document.createElement('canvas');await draw(im,E.winners(s)[0]);cx.drawImage(im,130,280,640,640);cx.fillStyle='#fff';fitText(cx,s.ad||'Wear your school spirit!',800,44,'Arial');cx.fillText(s.ad||'Wear your school spirit!',450,960);cx.fillStyle='#cfff53';cx.font='bold 40px Arial';cx.fillText('FROM '+money(Math.min(...s.prices)),450,1035);downloadCanvas(c,filename(s.brand)+'-poster.png')}
-function report(){const p=E.profit(s);const out=['HOODIE HUSTLE | STEM HEROES',s.brand,'Completed all 8 missions','', 'Starting cash: $500','Revenue: '+money(s.revenue),'Production: '+money(s.production),'Marketing: '+money(s.marketing),'Total expense: '+money(E.expense(s)),'Net profit/loss: '+money(p),'Final cash: '+money(s.cash),'Hoodies sold: '+s.sold,'Unsold stock: '+E.sum(s.stock),'Customer groups served: '+s.served+'/'+s.orders.length,'','WINNING COLLECTION',...E.winners(s).map((x,i)=>x.name+' | Price: '+money(s.prices[i])+' | Bought: '+s.qty[i]+' | Remaining: '+s.stock[i]),'','Next time: '+s.reflection,'','Badges: '+E.BADGES.map(x=>x[0]).join(', ')].join('\n');downloadBlob(new Blob([out],{type:'text/plain;charset=utf-8'}),filename(s.brand)+'-business-report.txt')}
+function report(){
+ if(!s.completed)return;
+ try{
+  const p=E.profit(s),winners=E.winners(s);
+  const data={brand:s.brand,tagline:s.tagline,revenue:s.revenue,production:s.production,marketing:s.marketing,expenses:E.expense(s),profit:p,cash:s.cash,sold:s.sold,remaining:E.sum(s.stock),served:s.served,orders:s.orders.length,stars:p>=150&&s.served>=Math.ceil(s.orders.length*.75)?3:p>=0?2:1,collection:winners.map((x,i)=>({name:x.name,color:x.color,price:s.prices[i],qty:s.qty[i],stock:s.stock[i]})),reflection:s.reflection,badges:E.BADGES.map(x=>x[0])};
+  const pdf=HoodieReport.create(document.createElement('canvas'),data,winners.map((_,i)=>$('prod'+i)));
+  downloadBlob(new Blob([pdf],{type:'application/pdf'}),filename(s.brand)+'-business-report.pdf');
+ }catch(err){console.error('Business report:',err);alert('Your business report could not be downloaded. Your game progress is saved. Please try again.')}
+}
 function selectStyle(type,val){const v=currentDraft();if(type==='graphic'){v.graphic=val;v.art=''}else v[type]=val;renderDesign(free)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const [act,val]=b.dataset.act.split(':');switch(act){
  case 'mission':if(+val===s.stage){free=false;render();focusStage()}else if(+val<s.stage)modal('<h2>'+esc(E.STAGES[+val][0])+' completed!</h2><div class="badge-item"><span class="badge-icon">'+esc(E.BADGES[+val][1])+'</span><strong>'+esc(E.BADGES[+val][0])+'</strong></div><p>This mission is complete. Your progress is saved, and you can continue with the next challenge.</p>'+actions(button('Continue','close-modal')));break;
