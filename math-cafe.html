@@ -1,25 +1,175 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#25433b"><title>The Sweet Spot Café | Create with Keisha</title>
 <style>
 :root{font:16px/1.5 system-ui,sans-serif;color:#293d32;background:#f8f3e9;--green:#254e43;--muted:#657568;--gold:#d7a44a;--line:#e3dcd0}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c47d17;outline-offset:3px}a{color:inherit}.bar{background:#254e43;color:#fff;padding:15px 5vw;display:flex;justify-content:space-between;align-items:center;gap:14px}.bar a{font-size:14px;font-weight:700;text-decoration:none}.mark{font-size:19px;font-weight:850;letter-spacing:-.04em}.wrap{max-width:1060px;margin:auto;padding:28px 20px}.hero{background:#fff8dd;border:1px solid #e8d6a7;padding:27px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.05;letter-spacing:-.06em;margin:5px 0 12px}.hero p{max-width:540px;margin:0;color:#53675d}.dot{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#7f5a20}.stamp{background:#254e43;color:#fff8dd;border-radius:50%;height:113px;width:113px;display:grid;place-items:center;font-size:59px;flex-shrink:0;box-shadow:0 0 0 7px #f0e0b8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:white;border:1px solid var(--line);padding:13px;border-radius:15px}.stat small,.sub{color:var(--muted)}.stat b{display:block;font-size:25px;letter-spacing:-.04em}.grid{display:grid;grid-template-columns:1.05fr 1.95fr;gap:15px}.panel{border:1px solid var(--line);border-radius:20px;padding:19px;background:white}.panel h2{font-size:20px;margin:0 0 13px}.level{border:1px solid var(--line);background:#fffcf7;color:#304a3b;text-align:left;border-radius:12px;padding:12px;margin:8px 0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.level strong{display:block}.level small{color:var(--muted)}.level.active{border:2px solid #43856c;background:#eff9ef}.badge{display:inline-grid;place-items:center;background:#fff0c1;border-radius:12px;width:40px;height:40px;font-size:23px;flex-shrink:0}.ticket{background:#fbf8ef;border:1px dashed #c8bdab;border-radius:14px;padding:17px;margin:17px 0}.ticket h3{font-size:clamp(21px,4vw,29px);margin:8px 0 6px;line-height:1.25}.ticket p{margin:0;color:#677468}.progress{height:8px;background:#eee7d9;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:#43a47d;transition:width .2s}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.input{width:100%;padding:13px 15px;border:1px solid #adbfb0;border-radius:12px;font-size:22px;color:#183e2c}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 18px;font-weight:800;min-height:48px}.primary{background:#254e43;color:white}.secondary{background:#f3e9d7;color:#465442}.feedback{font-weight:700;min-height:28px;margin:12px 0}.good{color:#26734d}.bad{color:#af4338}.summary{padding:20px 0}.summary .big{font-size:46px;font-weight:850;color:#254e43}.summary h3{font-size:25px;margin:0}.note{font-size:13px;color:var(--muted)}.upgrades{margin-top:15px}.upgrade{padding:12px;border-radius:12px;background:#fff7e1;border:1px solid #edd8a8}.tiny{color:#586a5e;font-size:13px}.foot{text-align:center;margin-top:24px;font-size:13px;color:#627269}@media(max-width:700px){.wrap{padding:16px 12px}.hero{padding:20px}.stamp{width:67px;height:67px;font-size:37px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.panel{padding:15px}.row>.primary{flex:1}.grid aside{order:2}}
-</style><link rel="stylesheet" href="cwk-town.css"><script src="cwk-town.js"></script></head><body><header class="bar"><a href="./">← All games</a><div class="mark">🧁 The Sweet Spot Café</div><span>Solo game</span></header><main class="wrap"><details open style="background:#fff;color:#112b4e;border:1px solid #ccd9e4;border-radius:14px;padding:14px 18px;margin:14px 0;line-height:1.5"><summary style="cursor:pointer;font-weight:800;font-size:1.1rem">How to play</summary><ol style="padding-left:24px;margin-bottom:4px"><li>Choose an unlocked café level.</li><li>Read each customer order and check the unit (items, dollars or cents).</li><li>Type your answer and select Serve order. Read the feedback before continuing.</li><li>Answer 8 orders. Get at least 7 correct to earn a badge and unlock the next level.</li></ol></details><section class="hero"><div><div class="dot">Your very own café</div><h1>The Sweet Spot Café</h1><p>Take orders, calculate prices, and grow your business—one customer at a time.</p></div><div class="stamp" aria-hidden="true">🧁</div></section><section class="stats" aria-label="Your business"><div class="stat"><small>Virtual earnings</small><b id="cash">$0</b></div><div class="stat"><small>Customers served</small><b id="customers">0</b></div><div class="stat"><small>Badges</small><b id="badgeCount">0 / 4</b></div></section><div class="grid"><aside class="panel"><h2>Your café career</h2><div id="levels"></div><div class="upgrades"><h2>Shop upgrades</h2><div id="upgrade" class="upgrade"></div></div><p class="tiny">Progress and virtual earnings stay in this browser. No real purchases.</p></aside><section class="panel" id="work" aria-live="polite"></section></div><p class="foot">Practice at your own pace · Virtual money only · Create with Keisha</p></main>
+
+.identity{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+.profile{display:flex;align-items:center;gap:13px;min-width:0}.profile strong{display:block;font-size:17px;color:var(--green)}.profile .sub{font-size:13px}
+.portrait{display:block;aspect-ratio:1;background-image:url('./cafe-avatars.webp');background-repeat:no-repeat;background-size:300% 200%;background-position:var(--avatar-x,0%) var(--avatar-y,0%);background-color:#f6e9d2;border-radius:12px;overflow:hidden;width:100%}
+.portrait.large{width:76px;flex:none;border:2px solid #dfc58c;border-radius:16px}
+.identity label{display:block;font-weight:750;font-size:14px;margin-bottom:6px;color:var(--green)}
+.identity .input{font-size:16px;padding:10px 12px;min-height:44px}
+#avatarPicker{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+#avatarPicker summary{font-weight:800;cursor:pointer;color:var(--green);font-size:15px}
+.avatar-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:12px}
+.avatar-option{display:block;border:2px solid transparent;background:#fcf6e8;padding:3px;border-radius:15px;position:relative;min-width:0}
+.avatar-option:hover{border-color:#a5bba7}.avatar-option.selected{border:3px solid #277758;padding:2px;box-shadow:0 0 0 2px #e4f2dd}
+.avatar-check{position:absolute;right:5px;bottom:5px;border-radius:50%;background:#277758;color:#fff;text-align:center;width:23px;line-height:23px;font-size:16px;font-weight:900}.avatar-check:empty{display:none}
+.career-caption{color:var(--muted);font-size:13px;margin:7px 0 8px}.career-meter{margin-bottom:14px}
+.role-card{display:flex;gap:15px;align-items:center;background:#f0f7ee;border:1px solid #d8e8d6;border-radius:16px;padding:13px;margin:0 0 20px}
+.role-portrait{width:84px;flex:none;border:2px solid #b3c8ad}.role-card h2{font-size:24px;line-height:1.15;color:#254e43;margin:5px 0}.role-card p{font-size:13px;color:#53675d;margin:0}.role-symbol{font-size:35px;margin-left:auto;flex:none}
+.task-heading{justify-content:space-between;margin-bottom:10px}.menu{padding:12px;background:#fff7e1;border-radius:14px;margin-top:17px;border:1px solid #efdfb7}
+.menu h3{margin:0 0 10px;font-size:15px;color:#745326}.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.menu-item{display:flex;align-items:center;gap:7px;background:white;padding:8px;border-radius:10px;border:1px solid #eddebe;min-width:0}.menu-item>span{font-size:23px}.menu-item strong{display:block;text-transform:capitalize;color:#53675d;font-size:11px}.menu-item b{font-size:17px;color:#254e43}
+.stars{font-size:1.6rem;color:#a96c17;font-weight:800}.adapt{margin-top:10px!important}.submit-answer{margin-top:12px}
+#work{scroll-margin-top:15px}#work .feedback{background:#f8f8f2;border-radius:10px;padding:10px;font-size:14px}
+.bar .mark{overflow-wrap:anywhere;min-width:0;max-width:70%}
+@media(max-width:700px){.identity{grid-template-columns:1fr;gap:12px}.avatar-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.role-card{gap:9px;padding:10px}.role-portrait{width:65px}.role-card h2{font-size:21px}.role-symbol{font-size:25px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card .dot{font-size:10px}.bar .mark{font-size:16px}.bar>span{display:none}}
+@media(prefers-reduced-motion:reduce){.progress>i{transition:none}}
+
+</style><link rel="stylesheet" href="cwk-town.css"><script src="cwk-town.js"></script></head><body><header class="bar"><a href="./">← All games</a><div id="brandName" class="mark">The Sweet Spot Café</div><span>Solo game</span></header><main class="wrap"><details open style="background:#fff;color:#112b4e;border:1px solid #ccd9e4;border-radius:14px;padding:14px 18px;margin:14px 0;line-height:1.5"><summary style="cursor:pointer;font-weight:800;font-size:1.1rem">How to play</summary><ol style="padding-left:24px;margin-bottom:4px"><li>Choose an avatar and name your café.</li><li>Start as a server, read each task and check the unit (items, dollars or cents).</li><li>Type your answer and submit. Read the feedback before continuing.</li><li>Complete 8 tasks with at least 7 correct to earn a badge and unlock your next job.</li><li>Work your way up to Café Tycoon. Progress and your avatar save in this browser.</li></ol></details><section class="hero"><div><div class="dot">Your career starts here</div><h1>The Sweet Spot Café</h1><p>Start as a server, master every job, and work your way up to owning your own café.</p></div><div class="stamp" aria-hidden="true">🧁</div></section><section class="panel identity" aria-label="Your café profile"><div id="profile" class="profile"></div><div><label for="cafeName">Name your café</label><input class="input" id="cafeName" maxlength="30" placeholder="My café" autocomplete="off"></div><details id="avatarPicker"><summary>Choose or change your avatar</summary><div id="avatarChoices" class="avatar-choices" role="group" aria-label="Café avatar choices"></div></details></section><section class="stats" aria-label="Your business"><div class="stat"><small>Virtual earnings</small><b id="cash">$0</b></div><div class="stat"><small>Customers served</small><b id="customers">0</b></div><div class="stat"><small>Badges</small><b id="badgeCount">0 / 5</b></div></section><div class="grid"><aside class="panel"><h2>Your café career</h2><div id="careerProgress" class="career-caption">Career progress</div><div class="progress career-meter"><i id="careerMeter" style="width:0%"></i></div><div id="levels"></div><div class="upgrades"><h2>Shop upgrades</h2><div id="upgrade" class="upgrade"></div></div><p class="tiny">Progress and virtual earnings stay in this browser. No real purchases.</p></aside><section class="panel" id="work" aria-live="polite" tabindex="-1"></section></div><p class="foot">Practice at your own pace · Virtual money only · Create with Keisha</p></main>
 <script>
-'use strict';
-const $=id=>document.getElementById(id), R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), levels=[{name:'Junior Chef',skill:'Addition & subtraction',badge:'Order Ace',icon:'🥐',up:'Fresh pastry display'},{name:'Master Chef',skill:'Multiplication & division',badge:'Kitchen Captain',icon:'🍳',up:'New espresso machine'},{name:'Café Manager',skill:'Multi-digit totals & bills',badge:'Money Manager',icon:'🧾',up:'Extra café tables'},{name:'Restaurant Tycoon',skill:'Inventory, expenses, profit & change',badge:'Restaurant Tycoon',icon:'🏆',up:'Celebration café mural'}];
-let saved={passed:[],cash:0,customers:0};try{const q=JSON.parse(localStorage.getItem('cwk-math-cafe-v1'));if(q&&Array.isArray(q.passed))saved={passed:q.passed.filter(n=>Number.isInteger(n)&&n>=0&&n<4),cash:Number(q.cash)||0,customers:Number(q.customers)||0,stars:q.stars||{}}}catch{}let i=Math.min(saved.passed.length,3),orders=[],number=0,score=0,earned=0,feedback='',done=false,right=0,miss=0,hint='',adapt='',finalFeedback='';saved.stars=saved.stars||{};
-const save=()=>{try{localStorage.setItem('cwk-math-cafe-v1',JSON.stringify(saved))}catch{}}, money=n=>'$'+n.toLocaleString('en-US');
-function order(level,k,diff=0){
-let a,b,c,d,qty,price,total;const food=['muffins','cookies','sandwiches','bagels','juice boxes'][R(0,4)];
-if(level===0){a=R(diff===1?8:2,diff===-1?6:12);b=R(2,diff===-1?Math.min(8,20-a):20-a);if(k%2===0)return{q:'You baked '+a+' '+food+' and then baked '+b+' more. How many are ready?',ans:a+b,unit:food};a=R(diff===1?15:diff===-1?5:9,diff===-1?10:20);b=R(1,a);return{q:'There are '+a+' '+food+'. A customer buys '+b+'. How many are left?',ans:a-b,unit:food}}
-if(level===1){a=R(diff===1?7:2,diff===-1?5:12);b=R(diff===1?7:2,diff===-1?5:12);if(k%2===0)return{q:a+' tables each order '+b+' '+food+'. How many do you need?',ans:a*b,unit:food};return{q:'Share '+(a*b)+' '+food+' equally between '+a+' trays. How many per tray?',ans:b,unit:food}}
-if(level===2){a=R(diff===1?65:12,diff===-1?25:99);b=R(diff===1?65:11,diff===-1?25:99);c=R(10,diff===-1?15:40);if(k%3===0)return{q:'Breakfast orders total '+money(a)+', lunch orders total '+money(b)+' and snacks total '+money(c)+'. What is the total sales amount?',ans:a+b+c,unit:'dollars'};if(k%3===1){qty=R(diff===1?8:3,diff===-1?5:12);price=R(diff===1?25:12,diff===-1?15:34);return{q:'A catering order has '+qty+' meal boxes at '+money(price)+' each. What is the bill?',ans:qty*price,unit:'dollars'}}return{q:'A customer pays '+money(a+b)+' for a '+money(a)+' bill. How much change is due?',ans:b,unit:'dollars'}}
-a=R(diff===1?11:5,diff===-1?7:15);b=R(diff===1?10:5,diff===-1?7:14);c=R(18,diff===-1?25:70);d=R(3,15);if(k===7){let price=R(3,9)*100+25,paid=price+R(1,3)*100+25;return{q:'BOSS ORDER: A customer’s bill is $'+(price/100).toFixed(2)+'. They pay $'+(paid/100).toFixed(2)+'. How many cents of change do you owe?',ans:paid-price,unit:'cents'}}
-if(k%4===0)return{q:'You have '+a+' cartons of '+food+', with '+b+' items in each. You sell '+d+' items. How many remain?',ans:a*b-d,unit:'items'};
-if(k%4===1){total=a*b+c;return{q:'Sales today are '+money(total)+'. Ingredients cost '+money(c)+'. What is the profit?',ans:a*b,unit:'dollars'}}
-if(k%4===2)return{q:'You buy '+a+' packs for '+money(b)+' each and pay '+money(c)+' for delivery. What is your total expense?',ans:a*b+c,unit:'dollars'};
-total=a*b;return{q:'A party buys '+a+' meals at '+money(b)+' each. They pay '+money(total+c)+'. How much change is due?',ans:c,unit:'dollars'};
-}
-function stats(){$('cash').textContent=money(saved.cash+earned);$('customers').textContent=saved.customers+(done?0:score);$('badgeCount').textContent=saved.passed.length+' / 4';$('upgrade').textContent=saved.passed.length?levels[saved.passed.length-1].up+' unlocked!':'Earn your first badge to unlock a pastry display.';$('levels').replaceChildren(...levels.map((l,n)=>{const b=document.createElement('button');b.className='level'+(n===i?' active':'');b.disabled=n>saved.passed.length||(!done&&number>0);b.innerHTML='<span><strong>'+l.name+'</strong><small>'+l.skill+'</small></span><span class="badge" aria-label="'+(saved.passed.includes(n)?l.badge:n>saved.passed.length?'Locked':'Available')+'">'+(saved.passed.includes(n)?l.icon:n>saved.passed.length?'🔒':l.icon)+'</span>';b.onclick=()=>start(n);return b}))}
-function start(n){i=n;orders=Array.from({length:8},(_,k)=>order(n,k));number=score=earned=right=miss=0;feedback=hint=adapt=finalFeedback='';done=false;render()}
-function render(){stats();const l=levels[i];if(done){const pass=score>=7;$('work').innerHTML='<div class="summary"><span class="dot">'+(pass?'Shift complete!':'Time to practice')+'</span><div class="big">'+score+' / 8</div><div style="font-size:1.6rem;color:#b57b23">'+ '★'.repeat(score===8?3:score===7?2:1)+'☆'.repeat(score===8?0:score===7?1:2)+'</div><p class="sub">'+finalFeedback+'</p><h3>'+(pass?'You earned the '+l.badge+' badge!':'You need 7 correct to advance')+'</h3><p class="sub">'+(pass?'Your next upgrade is '+l.up+'.':'Try another set of café orders.')+'</p><div class="row"><button id="again" class="secondary">Play again</button>'+(pass&&i<3?'<button id="next" class="primary">Next café level →</button>':'')+'</div></div>';$('again').onclick=()=>start(i);if($('next'))$('next').onclick=()=>start(i+1);return}
-const o=orders[number];$('work').innerHTML='<div class="row" style="justify-content:space-between"><h2>'+l.name+'</h2><span class="sub">Order '+(number+1)+' of 8</span></div><div class="progress"><i style="width:'+(number/8*100)+'%"></i></div><div class="ticket"><span class="dot">'+(number===7?'♛ BOSS ORDER':number===4?'⚡ SURPRISE RUSH':'Customer order')+'</span><h3>'+o.q+'</h3><p>Answer in '+o.unit+'.</p>'+(adapt?'<p><b>'+adapt+'</b></p>':'')+(hint?'<details><summary>Need a strategy?</summary><p>'+hint+'</p></details>':'')+'</div><form id="form"><label for="answer" class="sub">Your answer</label><input id="answer" class="input" inputmode="numeric" pattern="[0-9]+" required autocomplete="off" placeholder="Enter a number"><div id="feedback" class="feedback '+(feedback.startsWith('Correct')?'good':'bad')+'">'+feedback+'</div><button class="primary" type="submit">Serve order →</button></form>';$('form').onsubmit=e=>{e.preventDefault();const v=Number($('answer').value);if(v===o.ans){score++;earned+=5;right++;miss=0;feedback='Correct! Customer served. +$5 virtual earnings.';CWK.celebrate()}else{miss++;right=0;let delta=v-o.ans;feedback='Customer: '+(delta<0?'I’m missing '+(-delta):'That is '+delta+' too many')+' '+o.unit+'. You entered '+v+'; the correct answer was '+o.ans+'.'}finalFeedback=feedback;number++;hint='';adapt='';if(number<8){if(right&&right%3===0){orders[number]=order(i,number,1);adapt='Challenge boost: a harder order!'}else if(miss&&miss%2===0){orders[number]=order(i,number,-1);adapt='Support step: try a simpler order.';hint=['Use counting on or a number line.','Draw equal groups or use a related multiplication fact.','Break the bill into smaller place-value amounts.','Calculate each part separately before combining.'][i]}if(number===4){adapt='Surprise rush! The customer changed the order. Read the new ticket carefully.';orders[number]=order(i,number,right>=3?1:0)}}if(number===8){done=true;saved.cash+=earned;saved.customers+=score;earned=0;if(score>=7){if(!saved.passed.includes(i))saved.passed.push(i);saved.stars[i]=Math.max(saved.stars[i]||0,score===8?3:2)}save();if(score>=7)CWK.award('math-cafe',i+1,saved.stars[i]);render();$('customers').textContent=saved.customers;return}render();$('answer').focus()}}const cafeBanner=document.querySelector('.hero');const cafeName=document.createElement('div');cafeName.className='row';cafeName.style.cssText='margin:12px 0;gap:8px;align-items:center;flex-wrap:wrap';const cafeLabel=document.createElement('label');cafeLabel.textContent='Name your café:';cafeLabel.htmlFor='cafeName';const cafeInput=document.createElement('input');cafeInput.id='cafeName';cafeInput.className='input';cafeInput.style.maxWidth='250px';cafeInput.maxLength=30;cafeInput.placeholder='My café';cafeInput.value=CWK.read('cwk-cafe-name','')||'';cafeInput.onchange=()=>{CWK.write('cwk-cafe-name',cafeInput.value.trim().slice(0,30));document.querySelector('.mark').textContent='🧁 '+(cafeInput.value.trim()||'The Sweet Spot Café')};cafeName.append(cafeLabel,cafeInput);cafeBanner.after(cafeName);cafeInput.onchange();start(i);
+/* Original five-step Sweet Spot Cafe career progression.
+   The historic 4 missions keep their original town award IDs. */
+const CafeEngine=(()=>{
+  const levels=[
+    {name:'Server',role:'Waiter / waitress',skill:'Read menus · add prices · make change',badge:'Star Server',icon:'🛎️',up:'New serving station',awardId:5,mission:'Welcome customers, read the menu and calculate their bills.'},
+    {name:'Chef',role:'Kitchen crew',skill:'Addition & subtraction',badge:'Order Ace',icon:'🥐',up:'Fresh pastry display',awardId:1,mission:'Keep track of ingredients and the food you prepare and sell.'},
+    {name:'Head Chef',role:'Head of the kitchen',skill:'Multiplication & division',badge:'Kitchen Captain',icon:'🍳',up:'New espresso machine',awardId:2,mission:'Plan batches, trays and equal portions for a busy café.'},
+    {name:'Café Manager',role:'Business manager',skill:'Multi-digit totals & bills',badge:'Money Manager',icon:'🧾',up:'Extra café tables',awardId:3,mission:'Manage a busy day of sales, catering orders and payments.'},
+    {name:'Café Tycoon',role:'Owner',skill:'Inventory, expenses, profit & change',badge:'Restaurant Tycoon',icon:'🏆',up:'Celebration café mural',awardId:4,mission:'Run your own business and use math to make it profitable.'}
+  ];
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),money=n=>'$'+n.toLocaleString('en-US');
+  const menuNames=['cookie','muffin','juice','sandwich'];
+  function server(k,diff){
+    const shift=diff===1?1:diff===-1?-1:0;
+    const menu=menuNames.map((name,i)=>({name,price:i+2+shift}));
+    const a=R(0,3),b=(a+R(1,3))%4,c=[0,1,2,3].find(j=>j!==a&&j!==b),A=menu[a],B=menu[b],C=menu[c];
+    let q,ans;
+    if(k===7){const total=A.price*2+B.price,paid=total+R(2,6);q='A customer orders two '+A.name+'s and one '+B.name+'. They pay '+money(paid)+'. How much change do they get?';ans=paid-total;}
+    else if(k%4===0){q='A customer orders one '+A.name+' and one '+B.name+'. What is their total bill?';ans=A.price+B.price;}
+    else if(k%4===1){const total=A.price+B.price,paid=total+R(1,diff===-1?4:10);q='A customer orders a '+A.name+' and a '+B.name+'. They pay '+money(paid)+'. How much change do you owe?';ans=paid-total;}
+    else if(k%4===2){q='Table 2 orders two '+A.name+'s. What is their total bill?';ans=A.price*2;}
+    else {q='One customer orders a '+A.name+', a '+B.name+' and a '+C.name+'. What is the total?';ans=A.price+B.price+C.price;}
+    return {q,ans,unit:'dollars',menu};
+  }
+  function order(level,k,diff=0){
+    if(level===0)return server(k,diff);
+    let a,b,c,d,qty,price,total;const food=['muffins','cookies','sandwiches','bagels','juice boxes'][R(0,4)];
+    if(level===1){a=R(diff===1?8:2,diff===-1?6:12);b=R(2,diff===-1?Math.min(8,20-a):20-a);if(k%2===0)return{q:'You baked '+a+' '+food+' and then baked '+b+' more. How many are ready?',ans:a+b,unit:food};a=R(diff===1?15:diff===-1?5:9,diff===-1?10:20);b=R(1,a);return{q:'There are '+a+' '+food+'. A customer buys '+b+'. How many are left?',ans:a-b,unit:food}}
+    if(level===2){a=R(diff===1?7:2,diff===-1?5:12);b=R(diff===1?7:2,diff===-1?5:12);if(k%2===0)return{q:a+' tables each order '+b+' '+food+'. How many do you need?',ans:a*b,unit:food};return{q:'Share '+(a*b)+' '+food+' equally between '+a+' trays. How many per tray?',ans:b,unit:food}}
+    if(level===3){a=R(diff===1?65:12,diff===-1?25:99);b=R(diff===1?65:11,diff===-1?25:99);c=R(10,diff===-1?15:40);if(k%3===0)return{q:'Breakfast orders total '+money(a)+', lunch orders total '+money(b)+' and snacks total '+money(c)+'. What is the total sales amount?',ans:a+b+c,unit:'dollars'};if(k%3===1){qty=R(diff===1?8:3,diff===-1?5:12);price=R(diff===1?25:12,diff===-1?15:34);return{q:'A catering order has '+qty+' meal boxes at '+money(price)+' each. What is the bill?',ans:qty*price,unit:'dollars'}}return{q:'A customer pays '+money(a+b)+' for a '+money(a)+' bill. How much change is due?',ans:b,unit:'dollars'}}
+    a=R(diff===1?11:5,diff===-1?7:15);b=R(diff===1?10:5,diff===-1?7:14);c=R(18,diff===-1?25:70);d=R(3,15);
+    if(k===7){const ingredients=R(16,45),delivery=R(4,12),sales=a*b+ingredients+delivery;return{q:'You sell '+money(sales)+' of food today. Ingredients cost '+money(ingredients)+' and delivery costs '+money(delivery)+'. What is your final profit?',ans:sales-ingredients-delivery,unit:'dollars'}}
+    if(k===6){let price=R(3,9)*100+25,paid=price+R(1,3)*100+25;return{q:'A customer’s bill is $'+(price/100).toFixed(2)+'. They pay $'+(paid/100).toFixed(2)+'. How many cents of change do you owe?',ans:paid-price,unit:'cents'}}
+    if(k%4===0)return{q:'You have '+a+' cartons of '+food+', with '+b+' items in each. You sell '+d+' items. How many remain?',ans:a*b-d,unit:'items'};
+    if(k%4===1){total=a*b+c;return{q:'Sales today are '+money(total)+'. Ingredients cost '+money(c)+'. What is the profit?',ans:a*b,unit:'dollars'}}
+    if(k%4===2)return{q:'You buy '+a+' packs for '+money(b)+' each and pay '+money(c)+' for delivery. What is your total expense?',ans:a*b+c,unit:'dollars'};
+    total=a*b;return{q:'A party buys '+a+' meals at '+money(b)+' each. They pay '+money(total+c)+'. How much change is due?',ans:c,unit:'dollars'};
+  }
+  const blank=()=>({version:2,passed:[],cash:0,customers:0,stars:{},avatar:null,shift:null});
+  const cleanNum=n=>Number.isFinite(Number(n))&&Number(n)>=0?Math.floor(Number(n)):0;
+  function migrate(current,previous){
+    let out=blank(),raw=current?.version===2?current:previous,old=raw===previous;
+    if(!raw||!Array.isArray(raw.passed))return out;
+    out.passed=[...new Set(raw.passed.filter(n=>Number.isInteger(n)&&n>=0&&n<(old?4:5)).map(n=>old?n+1:n))].sort((a,b)=>a-b);
+    out.cash=cleanNum(raw.cash);out.customers=cleanNum(raw.customers);
+    for(const n of out.passed){const s=Number(raw.stars?.[old?n-1:n]);out.stars[n]=[1,2,3].includes(s)?s:1}
+    if(!old){out.avatar=Number.isInteger(raw.avatar)&&raw.avatar>=0&&raw.avatar<6?raw.avatar:null;
+      const t=raw.shift;
+      if(t&&Number.isInteger(t.i)&&canPlay(out,t.i)&&Array.isArray(t.orders)&&t.orders.length===8&&t.orders.every(o=>typeof o?.q==='string'&&Number.isInteger(o.ans)&&typeof o.unit==='string'&&(!o.menu||Array.isArray(o.menu)))&&Number.isInteger(t.number)&&t.number>=0&&t.number<=8&&Number.isInteger(t.score)&&t.score>=0&&t.score<=t.number&&typeof t.done==='boolean'&&t.done===(t.number===8))out.shift=t;
+    }
+    return out;
+  }
+  function next(s){const n=levels.findIndex((_,i)=>!s.passed.includes(i));return n<0?null:n}
+  function canPlay(s,i){return Number.isInteger(i)&&i>=0&&i<levels.length&&(s.passed.includes(i)||i===next(s))}
+  function newShift(i){return{i,orders:Array.from({length:8},(_,k)=>order(i,k)),number:0,score:0,earned:0,right:0,miss:0,feedback:'',hint:'',adapt:'',done:false}}
+  function respond(s,value){
+    const t=s.shift;if(!t||t.done||!Number.isInteger(value)||value<0)return null;
+    const question=t.orders[t.number],correct=value===question.ans;
+    if(correct){t.score++;t.earned+=5;t.right++;t.miss=0;t.feedback='Correct! +$5 virtual earnings.'}
+    else{t.miss++;t.right=0;const delta=value-question.ans;t.feedback='Not quite. Your answer was '+Math.abs(delta)+' '+question.unit+' '+(delta<0?'too low':'too high')+'. The correct answer was '+question.ans+' '+question.unit+'.'}
+    t.number++;t.hint='';t.adapt='';
+    if(t.number===8){
+      t.done=true;s.cash+=t.earned;s.customers+=t.score;t.earned=0;
+      if(t.score>=7){if(!s.passed.includes(t.i))s.passed.push(t.i);s.passed.sort((a,b)=>a-b);s.stars[t.i]=Math.max(s.stars[t.i]||0,t.score===8?3:2)}
+    }else{
+      const diff=t.right&&t.right%3===0?1:t.miss&&t.miss%2===0?-1:0;
+      if(diff){t.orders[t.number]=order(t.i,t.number,diff);t.adapt=diff>0?'Challenge boost: a harder task!':'Support step: try a simpler task.';}
+      if(diff<0)t.hint=['Read the menu. Add item prices first, then subtract from the payment.','Use counting on or a number line.','Draw equal groups or use a related multiplication fact.','Break the bill into smaller place-value amounts.','Calculate each part separately before combining.'][t.i];
+      if(t.number===4){t.adapt='Surprise rush! A new task just arrived. Read the ticket carefully.';t.orders[t.number]=order(t.i,t.number,diff)}
+    }
+    return {correct,passed:t.done&&t.score>=7,finished:t.done};
+  }
+  return {levels,order,blank,migrate,next,canPlay,newShift,respond,money};
+})();
+
+(function(){
+  'use strict';
+  const E=CafeEngine,$=id=>document.getElementById(id),levels=E.levels,
+    esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+    profiles=['Girl with curly puffs','Boy with wavy hair','Girl with glasses','Boy with curly hair and glasses','Girl with a braid','Boy with auburn hair'];
+  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+  let saved=E.migrate(read('cwk-math-cafe-v2'),read('cwk-math-cafe-v1'));
+  const save=()=>{try{localStorage.setItem('cwk-math-cafe-v2',JSON.stringify(saved))}catch{}};
+  const portrait=(n,css='')=>'<span aria-hidden="true" class="portrait '+css+'" style="--avatar-x:'+((n%3)*50)+'%;--avatar-y:'+(n>=3?100:0)+'%"></span>';
+  const activeAvatar=()=>saved.avatar??0;
+  const award=(id,stars)=>{try{CWK.award('math-cafe',id,stars)}catch{}};
+  const celebrate=()=>{try{CWK.celebrate()}catch{}};
+  function updateAvatar(){
+    $('profile').innerHTML=portrait(activeAvatar(),'large')+'<div><strong>'+esc(saved.avatar===null?'Choose your café avatar':'Your café character')+'</strong><div class="sub">Your character stays with you through each promotion.</div></div>';
+    $('avatarChoices').replaceChildren(...profiles.map((p,n)=>{
+      const b=document.createElement('button');b.type='button';b.className='avatar-option'+(saved.avatar===n?' selected':'');b.setAttribute('aria-pressed',String(saved.avatar===n));b.setAttribute('aria-label',p);b.innerHTML=portrait(n)+'<span class="avatar-check" aria-hidden="true">'+(saved.avatar===n?'✓':'')+'</span>';
+      b.onclick=()=>{saved.avatar=n;save();updateAvatar();$('avatarPicker').open=false;render();$('avatarPicker').querySelector('summary').focus()};return b;
+    }));
+  }
+  function updateName(){
+    const name=$('cafeName').value.trim().slice(0,30);try{CWK.write('cwk-cafe-name',name)}catch{}
+    $('brandName').textContent=name||'The Sweet Spot Café';
+  }
+  try{$('cafeName').value=CWK.read('cwk-cafe-name','')||''}catch{}
+  $('cafeName').addEventListener('change',updateName);updateName();
+  $('avatarPicker').open=saved.avatar===null;
+  updateAvatar();
+
+  function stats(){
+    const t=saved.shift,n=E.next(saved);
+    $('cash').textContent=E.money(saved.cash+(t&&!t.done?t.earned:0));
+    $('customers').textContent=saved.customers+(t&&!t.done?t.score:0);
+    $('badgeCount').textContent=saved.passed.length+' / '+levels.length;
+    const top=saved.passed.length?Math.max(...saved.passed):-1;
+    $('upgrade').textContent=top>=0?levels[top].up+' unlocked!':'Earn your first badge to unlock a serving station.';
+    $('levels').replaceChildren(...levels.map((l,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='level'+(i===t.i?' active':'');
+      const unlocked=E.canPlay(saved,i),active=t.i===i&&!t.done,midShift=!t.done&&t.number>0;
+      b.disabled=!unlocked||midShift;b.setAttribute('aria-current',i===t.i?'step':'false');
+      const status=saved.passed.includes(i)?'Earned: '+l.badge:unlocked?'Available':'Locked';
+      b.innerHTML='<span><strong>'+esc((i+1)+'. '+l.name)+'</strong><small>'+esc(l.skill)+'</small></span><span class="badge" aria-label="'+esc(status)+'">'+(saved.passed.includes(i)?'✓':unlocked?l.icon:'🔒')+'</span>';
+      b.onclick=()=>{if(!active||t.number===0)start(i)};return b;
+    }));
+    $('careerProgress').textContent=saved.passed.length===5?'All five career badges earned!':'Career progress: '+saved.passed.length+' of 5 promotions';
+    $('careerMeter').style.width=(saved.passed.length/5*100)+'%';
+  }
+  function start(i){if(!E.canPlay(saved,i))return;const t=saved.shift;if(t&&!t.done&&t.number>0)return;saved.shift=E.newShift(i);save();render()}
+  function moveToWork(){try{$('work').scrollIntoView({behavior:'smooth',block:'start'})}catch{}}
+  function render(){
+    stats();const t=saved.shift,l=levels[t.i],isOwner=t.i===4;
+    const role='<div class="role-card">'+portrait(activeAvatar(),'role-portrait')+'<div><span class="dot">Career '+(t.i+1)+' of 5 · '+esc(l.role)+'</span><h2>'+esc(l.name)+'</h2><p>'+esc(l.mission)+'</p></div><span class="role-symbol" aria-hidden="true">'+l.icon+'</span></div>';
+    if(t.done){
+      const pass=t.score>=7,n=E.next(saved),all=n===null,stars=t.score===8?3:t.score===7?2:1;
+      $('work').innerHTML=role+'<div class="summary"><span class="dot">'+(pass?'Shift complete!':'Time to practice')+'</span><div class="big">'+t.score+' / 8</div><div class="stars" aria-label="'+stars+' of 3 stars">'+ '★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p class="sub">'+esc(t.feedback)+'</p><h3>'+(pass?(all?'Congratulations, Café Tycoon!':'You earned the '+esc(l.badge)+' badge!'):'You need 7 correct to advance')+'</h3><p class="sub">'+(pass?(all?'You mastered all five jobs and earned your place as the owner of your café.':'Upgrade unlocked: '+esc(l.up)+'. '+(n!==null?'Next available job: '+esc(levels[n].name)+'.':'')):'Practice the same job with a fresh set of tasks. Your earnings and achievements are saved.')+'</p><div class="row"><button id="again" class="secondary">Play again</button>'+(pass&&!all?'<button id="next" class="primary">Continue to '+esc(levels[n].name)+' →</button>':'')+'</div></div>';
+      $('again').onclick=()=>{start(t.i);moveToWork()};if($('next'))$('next').onclick=()=>{start(n);moveToWork()};return;
+    }
+    const o=t.orders[t.number];
+    let menu=o.menu?'<div class="menu"><h3>Today’s menu</h3><div class="menu-grid">'+o.menu.map((m,j)=>'<div class="menu-item"><span aria-hidden="true">'+(['🍪','🧁','🧃','🥪'][j]||'')+'</span><div><strong>'+esc(m.name)+'</strong><b>$'+esc(m.price)+'</b></div></div>').join('')+'</div></div>':'';
+    $('work').innerHTML=role+'<div class="row task-heading"><strong>'+ (isOwner?'Business challenge':'Shift task')+'</strong><span class="sub">Task '+(t.number+1)+' of 8</span></div><div class="progress"><i style="width:'+(t.number/8*100)+'%"></i></div>'+ (t.feedback?'<p class="feedback '+(t.feedback.startsWith('Correct')?'good':'bad')+'" role="status"><strong>Previous task:</strong> '+esc(t.feedback)+'</p>':'')+menu+'<div class="ticket"><span class="dot">'+(t.number===7?'♛ Boss challenge':t.number===4?'⚡ Surprise rush':t.i===0?'Customer order':t.i===1||t.i===2?'Kitchen ticket':t.i===3?'Manager task':'Owner decision')+'</span><h3>'+esc(o.q)+'</h3><p>Answer in '+esc(o.unit)+'.</p>'+(t.adapt?'<p class="adapt"><b>'+esc(t.adapt)+'</b></p>':'')+(t.hint?'<details open><summary>Need a strategy?</summary><p>'+esc(t.hint)+'</p></details>':'')+'</div><form id="form"><label for="answer" class="sub">Your answer</label><input id="answer" class="input" inputmode="numeric" pattern="[0-9]+" required autocomplete="off" placeholder="Enter a number"><button class="primary submit-answer" type="submit">'+(t.i===0?'Serve order':t.i===4?'Submit decision':'Complete task')+' →</button></form>';
+    $('form').onsubmit=e=>{e.preventDefault();const inp=$('answer'),value=Number(inp.value);
+      if(!/^\d+$/.test(inp.value.trim())||!Number.isSafeInteger(value)||value<0)return;
+      const result=E.respond(saved,value);if(!result)return;save();
+      if(result.correct)celebrate();if(result.passed)award(l.awardId,saved.stars[t.i]);
+      render();if($('answer'))$('answer').focus({preventScroll:true});else $('work').focus({preventScroll:true});
+    };
+  }
+  if(!saved.shift)saved.shift=E.newShift(E.next(saved)??4);save();render();
+})();
+
 </script></body></html>

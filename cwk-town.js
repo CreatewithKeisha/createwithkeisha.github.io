@@ -31,7 +31,7 @@ function sync(s=get()){
  importMap('code-quest',read('cq-progress-v1',{}));importMap('drone-rescue-academy',read('drone-rescue-progress-v1',{}));
  Object.entries(read('tht-design-v1',{})).forEach(([k,v])=>{if(v?.approved)add(s,'tiny-home-tycoon',k,v.stars||1)});
  let hoodie=read('hoodie-hustle-v1',{});for(let i=1;i<=Math.min(8,Number(hoodie.stage)||0);i++)add(s,'hoodie-hustle',i,1);
- let cafe=read('cwk-math-cafe-v1',{});(cafe.passed||[]).forEach(i=>add(s,'math-cafe',i+1,cafe.stars?.[i]||1));
+ let cafe2=read('cwk-math-cafe-v2',{});if(cafe2.version===2){const cafeAwards=[5,1,2,3,4];(cafe2.passed||[]).forEach(i=>{if(cafeAwards[i])add(s,'math-cafe',cafeAwards[i],cafe2.stars?.[i]||1)})}else{let cafe=read('cwk-math-cafe-v1',{});(cafe.passed||[]).forEach(i=>add(s,'math-cafe',i+1,cafe.stars?.[i]||1));}
  let bridge=read('cwk-bridge-v1',[]),bridgeStars=read('cwk-bridge-stars-v1',{});if(Array.isArray(bridge))bridge.forEach(i=>add(s,'bridge-builders',i+1,bridgeStars[i]||1));
  write(K,s);return s;
 }
