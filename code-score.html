@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2548">
+<title>Code &amp; Score | Create with Keisha</title>
+<link rel="stylesheet" href="./cwk-town.css">
+<link rel="stylesheet" href="./code-score.css">
+<script src="./cwk-town.js"></script>
+<script defer src="./code-score.js"></script>
+</head>
+<body>
+<a class="skip" href="#challenge">Skip to challenge</a>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-copy"><p class="kicker">STEM SPORTS CODING LEAGUE</p><h1>Code <span>&amp; Score.</span></h1><p>Choose your athlete. Build a winning play with code. Take on both the soccer field and the basketball court!</p><a class="hero-link" href="#challenge">Start coding ↓</a></div>
+    <img class="hero-art" src="./code-score-cover.webp" alt="Two young athletes dribble soccer and basketballs in a bright sports training complex with arrow coding blocks">
+  </header>
+  <details class="instructions panel">
+    <summary>How to play</summary>
+    <ol><li>Choose your athlete, sport and an unlocked challenge.</li><li>Build a program with direction blocks. Move onto a ball to collect it.</li><li>At Level 3, use multi-step repeat counts to move several squares with one block. At Level 5, pass from PASS to TEAM and collect the ball again.</li><li>Move to the gold SHOOT square and add Shoot. Avoid cones, defenders and the edge of the playing area.</li><li>Run or step through your code. If it doesn't work, debug the program and try again.</li><li>Earn at least one star to unlock the next level. Shorter programs can earn more stars. Your progress, avatar and code drafts save in this browser.</li></ol>
+  </details>
+  <section class="panel team-panel" aria-label="Choose sport and athlete">
+    <div><h2>Choose your sport</h2><div id="sportChoices" class="sport-choices" role="group" aria-label="Sport"></div></div>
+    <div class="athlete-control"><div id="athleteProfile"></div><details id="athletePicker"><summary>Choose your athlete</summary><div class="avatars" id="avatarChoices" role="group" aria-label="Athlete choices"></div></details></div>
+  </section>
+  <section class="league panel" aria-labelledby="leagueTitle">
+    <div class="league-head"><div><h2 id="leagueTitle">Soccer league</h2><p id="leagueProgress" class="muted"></p></div><span class="total-stars" id="leagueStars"></span></div>
+    <div id="levelChoices" class="levels" aria-label="Level selection"></div>
+  </section>
+  <div class="workspace" id="challenge">
+    <section class="panel field-panel" aria-labelledby="challengeTitle">
+      <div class="field-heading"><div><p class="kicker" id="skill"></p><h2 id="challengeTitle"></h2><p class="muted" id="objective"></p></div></div>
+      <div class="scoreboard"><div><span id="scoreLabel">Goals</span><strong id="scoreValue">0 / 1</strong></div><div><span>Possession</span><strong id="possession">No ball</strong></div><div><span>Blocks</span><strong id="blockScore">0 / 0</strong></div></div>
+      <div id="board" class="board soccer" role="img" aria-label="Playing field"></div>
+      <div id="legend" class="legend"></div>
+      <div class="feedback neutral" id="feedback" role="status" aria-live="polite">Build your code, then run your play.</div>
+      <details class="hint" id="hint"><summary>Need a coaching tip?</summary><p id="hintText"></p></details>
+      <section class="result" id="result" hidden aria-live="polite"></section>
+    </section>
+    <section class="panel code-panel" aria-labelledby="codeTitle">
+      <div class="code-head"><div><h2 id="codeTitle">Your playbook</h2><p class="muted">Add blocks in the order your athlete should follow them.</p></div><span class="block-count" id="blockCount">0 blocks</span></div>
+      <div class="palette" id="palette" aria-label="Available coding blocks"></div>
+      <p class="repeat-help" id="repeatHelp"></p>
+      <div class="program-header"><strong>Program sequence</strong><button type="button" class="small-btn" id="clear" disabled>Clear code</button></div>
+      <div id="program" class="program" aria-label="Your program blocks"></div>
+      <div class="run-actions"><button type="button" id="run" class="primary">▶ Run program</button><button type="button" id="step" class="secondary">Step ▶</button><button type="button" id="reset" class="secondary">↺ Reset field</button></div>
+      <div class="star-rules"><span>★ Clear the level</span><span>★★ Efficient program</span><span>★★★ <b id="par">Best block target</b></span></div>
+    </section>
+  </div>
+  <section class="panel trophy-panel" aria-labelledby="trophyTitle"><h2 id="trophyTitle">Your trophy case</h2><div id="trophies" class="trophy-grid"></div><p class="muted">Earn stars and STEM Town coins. Complete both leagues to become the Coding Sports MVP.</p></section>
+  <footer>Virtual sports simulation · No account or purchases required · <a href="./standards.html#code-score">Teacher guide</a> · <a href="./">All games</a></footer>
+</main>
+</body>
+</html>

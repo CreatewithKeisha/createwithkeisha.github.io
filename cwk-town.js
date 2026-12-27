@@ -28,6 +28,7 @@ function sync(s=get()){
  const importMap=(game,map)=>Object.entries(map||{}).forEach(([k,v])=>{if(Number(v)>0)add(s,game,k,v)});
  let math=read('math-mastery-academy-v1',{});(math.records||[]).forEach((r,i)=>{if(r.passed)add(s,'math-mastery',i+1,r.best===50?3:r.best>=48?2:1)});
  let rescue=read('stem-rescue-biko-v2',{});for(const mode of ['junior','elite'])Object.entries(rescue[mode]||{}).forEach(([k,v])=>{if(Number(v)>0)add(s,'rescue-mrs-biko',mode+'-'+k,v)});
+ let sports=read('cwk-code-score-v1',{});if(sports.version===1)for(const mode of ['soccer','basketball']){const map=sports.stars?.[mode]||{};for(let i=0;i<8;i++){if(!Number.isInteger(map[i])||map[i]<1||map[i]>3)break;add(s,'sports-code',mode+'-'+(i+1),map[i]);}}
  importMap('code-quest',read('cq-progress-v1',{}));importMap('drone-rescue-academy',read('drone-rescue-progress-v1',{}));
  Object.entries(read('tht-design-v1',{})).forEach(([k,v])=>{if(v?.approved)add(s,'tiny-home-tycoon',k,v.stars||1)});
  let hoodie=read('hoodie-hustle-v1',{});for(let i=1;i<=Math.min(8,Number(hoodie.stage)||0);i++)add(s,'hoodie-hustle',i,1);
