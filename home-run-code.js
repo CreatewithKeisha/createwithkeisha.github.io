@@ -115,6 +115,7 @@ function feedback(msg,type=''){const el=$('feedback');el.className='feedback '+t
 function token(where,extra,number=d.jersey){return '<div class="athlete-token '+extra+'" style="left:'+where[0]+'%;top:'+where[1]+'%;--skin:'+skins[d.avatar]+';--kit:'+colors[d.color]+'"><span class="head"></span><span class="body">'+esc(number)+'</span></div>'}
 function place(el,x,y){el.style.left=x+'%';el.style.top=y+'%'}
 function renderSetup(){
+ $('game').dataset.sport=d.sport;
  $('gradeLabel').textContent='GRADE '+grade+' LEAGUE';$('leagueLabel').textContent='Grade assigned · automatic pitches';
  if(document.activeElement!==$('teamName'))$('teamName').value=d.team;
  $('teamName').disabled=busy;$('sports').innerHTML=['softball','baseball'].map(s=>'<button type="button" data-sport="'+s+'" aria-pressed="'+(d.sport===s)+'" '+(busy?'disabled':'')+'>'+(s==='softball'?'🥎 Softball':'⚾ Baseball')+'</button>').join('');
