@@ -32,6 +32,7 @@ function sync(s=get()){
  let sports=read('cwk-code-score-v1',{});if(sports.version===1)for(const mode of ['soccer','basketball']){const map=sports.stars?.[mode]||{};for(let i=0;i<8;i++){if(!Number.isInteger(map[i])||map[i]<1||map[i]>3)break;add(s,'sports-code',mode+'-'+(i+1),map[i]);}}
  importMap('code-quest',read('cq-progress-v1',{}));importMap('drone-rescue-academy',read('drone-rescue-progress-v1',{}));
  Object.entries(read('tht-design-v1',{})).forEach(([k,v])=>{if(v?.approved)add(s,'tiny-home-tycoon',k,v.stars||1)});
+ let sneaker=read('cwk:sneaker-mogul:beta:v1',{});if(sneaker.version===1&&Number.isInteger(sneaker.stage)&&sneaker.stage>=0&&sneaker.stage<=8){for(let i=1;i<=sneaker.stage;i++){const finalStars=i===8&&Number.isInteger(sneaker.stars)&&sneaker.stars>=1&&sneaker.stars<=3?sneaker.stars:1;add(s,'sneaker-mogul',i,finalStars);}}
  let hoodie=read('hoodie-hustle-v1',{});for(let i=1;i<=Math.min(8,Number(hoodie.stage)||0);i++)add(s,'hoodie-hustle',i,1);
  let cafe2=read('cwk-math-cafe-v2',{});if(cafe2.version===2){const cafeAwards=[5,1,2,3,4];(cafe2.passed||[]).forEach(i=>{if(cafeAwards[i])add(s,'math-cafe',cafeAwards[i],cafe2.stars?.[i]||1)})}else{let cafe=read('cwk-math-cafe-v1',{});(cafe.passed||[]).forEach(i=>add(s,'math-cafe',i+1,cafe.stars?.[i]||1));}
  let empire=read('cwk-cafe-empire-v1',{});if(empire.version===1)importMap('math-cafe',empire.milestones);
